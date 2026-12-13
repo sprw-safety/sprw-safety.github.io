@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼표레일웨이 안전활동</title>
+<style>
+  :root{--bg:#fff;--card:#fff;--ink:#333;--sub:#666;--line:#e3e6eb;--blue:#099be7;--navy:#25385f;--bar:#2a78d6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);border-top:4px solid var(--blue)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-height:92px}
+  nav{display:flex;flex-wrap:wrap;gap:8px}
+  nav button{background:none;border:0;border-bottom:3px solid transparent;font:inherit;font-size:18px;color:var(--ink);padding:10px 26px;cursor:pointer}
+  nav button[aria-current="page"]{color:var(--blue);border-color:var(--blue);font-weight:700}
+
+  .hero{width:100%;aspect-ratio:2000/560;min-height:200px;background:#3b4250 url('main_visual_01.jpg') center/cover}
+
+  .sites{display:grid;grid-template-columns:repeat(5,1fr);margin-top:32px}
+  .site{position:relative;height:130px;border:0;padding:0;font:inherit;color:#fff;cursor:pointer;background:#2d4369 center/cover}
+  .site:nth-child(1){background-image:url('main_banner01.jpg')}
+  .site:nth-child(2){background-image:url('main_banner02.jpg')}
+  .site:nth-child(3){background-image:url('main_banner03.jpg')}
+  .site:nth-child(4){background-image:url('main_banner04.jpg')}
+  .site:nth-child(5){background-image:url('main_banner05.jpg')}
+  .site b{position:absolute;left:0;right:0;bottom:0;padding:10px 4px;background:rgba(0,0,0,.6);font-weight:500}
+  .site:hover b,.site[aria-pressed="true"] b{background:var(--blue)}
+
+  .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;margin:12px 0 36px}
+  .box{border:1px solid var(--line);padding:18px 22px}
+  .box h2{display:flex;justify-content:space-between}
+  .box ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--sub)}
+  .box li{padding:4px 0;display:flex;justify-content:space-between;gap:8px}
+
+  h2{font-size:18px;margin:0 0 12px}
+  .note{background:#fff6da;border:1px solid #efd98a;border-radius:4px;padding:10px 14px;font-size:13px;margin:16px 0}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .row h2{margin:0 auto 0 0;font-size:22px}
+  select,input,.btn{font:inherit;font-size:16px;padding:8px 12px;border:1px solid #c9ced6;border-radius:4px;background:#fff;color:var(--ink)}
+  .btn{cursor:pointer;font-size:14px}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff;font-size:16px;font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px}
+  .tile{text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:3px solid var(--line)}
+  .tile[aria-pressed="true"]{border-color:var(--blue)}
+  .tile span{display:block;color:var(--sub);font-size:13px}
+  .tile strong{display:block;font-size:30px;margin-top:4px}
+  section.card{margin-bottom:16px}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+  thead th{color:var(--sub);font-weight:400;font-size:12px;border-top:2px solid var(--navy)}
+  tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+  td .link{background:none;border:0;padding:0;font:inherit;color:#0284c8;text-decoration:underline;cursor:pointer}
+  tr.on td{background:#e6f5fd}
+  .chart svg{width:100%;min-width:620px;height:auto;display:block}
+  .chart text{font-size:12px;fill:var(--sub)}
+  .chart .hit{fill:transparent}
+  .chart g:hover .bar{fill:#1c5cab}
+  .form{display:grid;gap:12px;max-width:440px}
+  .form label{display:grid;gap:4px;font-size:13px;color:var(--sub)}
+  #msg{color:#0b6b2b;font-size:14px;min-height:20px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13px;color:var(--sub)}
+  footer b{color:var(--ink);margin-right:24px}
+  [hidden]{display:none!important}
+  @media (max-width:700px){.sites{grid-template-columns:repeat(3,1fr)}}
+  .brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0;font-size:22px;color:var(--navy)}
+  /* 선로 사진: 가운데를 부드럽게 어둡게 해 원래 글자를 덮고 문구를 올립니다 */
+  .hero{position:relative;container-type:inline-size}
+  .hero p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:2.5cqw;color:#fff;text-align:center;word-break:keep-all;
+    background:radial-gradient(ellipse 40% 56% at 50% 46%,#0d1a30 0,#0d1a30 52%,rgba(13,26,48,.75) 72%,rgba(13,26,48,0) 100%),linear-gradient(rgba(13,26,48,.15),rgba(13,26,48,.45))}
+  .hero small{font-size:max(10px,1.3cqw);letter-spacing:.5em;margin-right:-.5em;color:#6fd0ff;font-weight:700}
+  .hero strong{font-size:max(18px,3.6cqw);font-weight:800;letter-spacing:-.02em;margin:1cqw 0}
+  .hero em{font-style:normal;color:#ffd84d}
+  .hero span{font-size:max(12px,1.5cqw);color:#c9d6ea}
+  .hero span::before{content:"";display:block;width:44px;height:2px;background:var(--blue);margin:0 auto 1cqw}
+  .brand img{padding-right:16px;border-right:1px solid var(--line);width:159px;object-fit:contain}
+  .sites{gap:10px}
+  .site{height:150px;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(20,40,75,.14);transition:transform .2s,box-shadow .2s}
+  .site:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(20,40,75,.24)}
+  .site b{padding:34px 4px 12px;background:linear-gradient(transparent,rgba(13,26,48,.9))}
+  .site:hover b,.site[aria-pressed="true"] b{background:linear-gradient(transparent,#0587cc 80%)}
+  .boxes{gap:14px;margin-top:18px}
+  .box,.card{border-color:#edf0f4;border-radius:12px;box-shadow:0 2px 12px rgba(20,40,75,.07)}
+  .btn,select,input{border-radius:8px}
+  .note{margin-top:24px}
+  .dash{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+  .dash section{margin:0}
+  .rank{display:grid;grid-template-columns:76px 1fr 44px;gap:10px;align-items:center;font-size:14px;padding:9px 0}
+  .rank div{height:12px}
+  .rank i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+  .rank b{text-align:right;font-variant-numeric:tabular-nums}
+  @media (max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
+  .periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .period{background:#f6f8fb;border-radius:10px;padding:14px 16px}
+  .period:last-child{background:#e8f1fc}
+  h3{font-size:14px;margin:0;color:var(--sub);font-weight:700}
+  .period>strong{display:block;font-size:30px;color:var(--navy);margin:2px 0 8px}
+  .period .rank span{white-space:nowrap}
+  .period .rank{grid-template-columns:86px 1fr 34px;gap:8px;padding:5px 0;font-size:13px}
+  h3.monthly{margin:18px 0 6px}
+  @media (max-width:900px){.periods{gap:6px}.period{padding:10px 8px}.period>strong{font-size:22px}.period .rank{grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;font-size:12px}.period .rank span{overflow:hidden;text-overflow:ellipsis}.period .rank div{grid-column:1/-1;grid-row:2;height:8px}.period .rank b{grid-column:2;grid-row:1}}
+  /* ---- 모션 ---- (컴퓨터에서 '애니메이션 효과'를 끄면 움직이지 않습니다) */
+  @media (prefers-reduced-motion:no-preference){
+    .hero{overflow:hidden;isolation:isolate}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;animation:zoom 14s ease-in-out infinite alternate}
+    .hero p>*{animation:up .9s ease-out both}
+    .hero p>strong{animation-delay:.25s}
+    .hero p>span{animation-delay:.55s}
+    .wait .rank i{transform:scaleX(0)}
+    .wait .bar{transform:scaleY(0)}
+    .go .rank i{animation:growX 1s cubic-bezier(.2,.8,.2,1) both}
+    .go .bar{animation:growY 1s cubic-bezier(.2,.8,.2,1) both}
+    .rank i{transform-origin:left}
+    .chart .bar{transform-box:fill-box;transform-origin:bottom}
+    #tiles.go .tile{animation:up .6s ease-out both}
+    #tiles.go .tile:nth-child(2){animation-delay:.1s}
+    #tiles.go .tile:nth-child(3){animation-delay:.2s}
+    #tiles.go .tile:nth-child(4){animation-delay:.3s}
+    @keyframes zoom{to{transform:scale(1.08)}}
+    @keyframes up{from{opacity:0;transform:translateY(18px)}}
+    @keyframes growX{from{transform:scaleX(0)}}
+    @keyframes growY{from{transform:scaleY(0)}}
+  }
+  #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile::after{content:"실적 보기 ▾";display:block;margin-top:8px;font-size:12px;color:#0284c8}
+  .tile[aria-pressed="true"]{background:#e6f5fd}
+  .tile[aria-pressed="true"]::after{content:"닫기 ▴"}
+  .hint{margin:0 0 16px;font-size:14px;color:var(--sub);text-align:center}
+  @media (max-width:640px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* 실적 카드: 색 배경 + 움직이는 이모티콘 */
+  #tiles .tile{position:relative;overflow:hidden;border:0;border-radius:18px;padding:24px 24px 18px;color:#fff;box-shadow:0 8px 22px rgba(20,40,75,.18);transition:transform .25s,box-shadow .25s}
+  #tiles .tile:nth-child(1){background:linear-gradient(135deg,#25385f,#0b7fc4)}
+  #tiles .tile:nth-child(2){background:linear-gradient(135deg,#0b6e69,#1a5f9e)}
+  #tiles .tile:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(20,40,75,.28)}
+  #tiles .tile[aria-pressed="true"]{outline:4px solid #ffd84d;outline-offset:2px}
+  #tiles .tile span{color:#e3eefb;font-size:15px}
+  #tiles .tile strong{font-size:42px}
+  #tiles .tile::after{color:#ffd84d;font-weight:700;font-size:13px}
+  .tile .emoji{position:absolute;right:20px;top:50%;margin-top:-34px;font-style:normal;font-size:52px;line-height:68px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+  @media (max-width:640px){#tiles .tile .emoji{font-size:28px;right:10px;top:10px;margin:0;line-height:1}#tiles .tile{padding:18px 14px}#tiles .tile strong{font-size:30px}}
+  @media (prefers-reduced-motion:no-preference){
+    .tile .emoji{animation:bounce 1.8s ease-in-out infinite}
+    #tiles .tile:nth-child(2) .emoji{animation-delay:.6s}
+    #tiles .tile:hover .emoji{animation:wiggle .6s ease-in-out infinite}
+    #tiles .tile::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);animation:shine 4s ease-in-out infinite}
+    @keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.08)}}
+    @keyframes wiggle{0%,100%{transform:rotate(-12deg) scale(1.15)}50%{transform:rotate(12deg) scale(1.15)}}
+    @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+  }
+  .legend{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;margin:4px 0 10px;font-size:15px}
+  .legend span{display:flex;align-items:center;gap:8px}
+  .legend i{width:16px;height:16px;border-radius:4px}
+  .legend strong{font-size:22px;color:var(--navy)}
+  .chart text.cat{font-size:14px;font-weight:700;fill:var(--ink)}
+  /* 사업장별 실적표 */
+  #tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  #tiles .tile:nth-child(3){background:linear-gradient(135deg,#375623,#2f7d6d)}
+  #tiles .tile:nth-child(3) .emoji{animation-delay:1.2s}
+  #tiles .tile span{word-break:keep-all}
+  .mail h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .mail h2 small{font-size:13px;border:2px solid #2b5d85;color:#2b5d85;border-radius:4px;padding:2px 10px}
+  .mail table{min-width:900px;font-size:13px}
+  .mail th,.mail td,.mail th:first-child,.mail td:first-child{position:static;text-align:center;border:1px solid var(--line);padding:6px 8px}
+  .mail thead th{background:#eef3f8;color:#2b5d85;font-weight:700;border:1px solid var(--line)}
+  .mail thead th.g1{background:#2b5d85;color:#fff;font-size:14px}
+  .mail thead th.g2{background:var(--g2);color:#fff;font-size:14px}
+  .mail thead th.s2{background:var(--s2);color:var(--g2)}
+  .mail tfoot td{background:#fff2cc}
+  .mail td.bars{width:19%;min-width:150px;text-align:left}
+  .mail .bar-row{display:flex;align-items:center;gap:5px;line-height:15px;font-size:11px;font-weight:700}
+  .mail .bar-row i{height:9px;flex:none}
+  .mail .low{color:#c00000}
+  .mail p{margin:8px 0 0;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 class="brand"><img class="logo" src="head_logo.png" alt="삼표레일웨이" width="143" height="55"><span>삼표레일웨이 안전활동</span></h1>
+    <nav>
+      <button id="navMain" aria-current="page">실적 현황</button>
+      <button id="navInput">실적 입력</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="viewMain">
+    <div class="hero" role="group" aria-label="안전 문구"><p><small>SAFETY FIRST</small><strong>안전은 선택이 아닌 <em>기본</em></strong><span>오늘도 무사고, 모두가 안전한 일터</span></p></div>
+
+    <div class="wrap">
+      <div class="note" id="note"></div>
+      <div class="row">
+        <h2>안전성숙도 실적 현황</h2>
+        <select id="year" aria-label="연도"></select>
+        <button class="btn" id="csv">엑셀용 파일 내려받기</button>
+        <button class="btn" id="toggleSample"></button>
+      </div>
+      <div class="cards" id="tiles"></div>
+      <div id="dash"></div>
+      <div id="report"></div>
+      <div class="sites" id="quick"></div>
+
+      <div class="boxes">
+        <div class="box">
+          <h2>공지사항 (예시)</h2>
+          <ul>
+            <li>월 실적은 다음 달 5일까지 입력해 주세요.</li>
+            <li>실습교육은 실제 참석 인원을 입력합니다.</li>
+            <li>입력 항목 문의는 사업부 안전담당에게 해 주세요.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2 id="statusTitle"></h2>
+          <ul id="status"></ul>
+        </div>
+        <div class="box">
+          <h2>실적 입력</h2>
+          <ul><li>사업장과 월을 고르고 실적을 등록합니다.</li></ul>
+          <p><button class="btn primary" id="goInput">입력하러 가기</button></p>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2 id="siteTitle"></h2>
+        <div class="scroll" id="siteTable"></div>
+      </section>
+      <section class="card">
+        <h2 id="detailTitle"></h2>
+        <div class="scroll" id="detailTable"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="viewInput" class="wrap" hidden>
+    <section class="card" id="lock" style="margin-top:24px" hidden>
+      <h2>🔒 관리자 확인</h2>
+      <form class="form" id="lockForm">
+        <label>관리자 비밀번호<input id="pw" type="password" pattern="(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{8,}" autocomplete="current-password" title="영어와 숫자를 섞어 8자 이상" required></label>
+        <button class="btn primary">확인</button>
+        <div id="lockMsg" role="status" style="color:#b3261e;font-size:14px"></div>
+      </form>
+    </section>
+    <section class="card" id="entry" style="margin-top:24px">
+      <h2>월 실적 입력</h2>
+      <form class="form" id="form">
+        <label>사업장<select id="fSite"></select></label>
+        <label>연도<select id="fYear"></select></label>
+        <label>월<select id="fMonth"></select></label>
+        <div class="form" id="fItems"></div>
+        <button class="btn primary">저장</button>
+        <div id="msg" role="status"></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><b>삼표레일웨이 주식회사</b>서울특별시 종로구 종로1길 42(수송동) 이마빌딩 14층 · Tel 02-6270-0000</div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+// 사업장 이름과 실적 항목은 여기서 바꿉니다.
+// 첫 번째 '사업부'는 입력 대상이 아니라 나머지 사업장의 합계입니다.
+const SITES = ['사업부','오송공장','PST제천공장','전라선BTL','신안산선','팬트랙'];
+const UNITS = SITES.map((_,s)=>s).slice(1);
+const ITEMS = [
+  {id:'award',    name:'안전포상',          unit:'명', icon:'🏆'},
+  {id:'evaluation', name:'교육평가',    unit:'명', icon:'📝'},
+  {id:'training', name:'실습교육',      unit:'명', icon:'🦺'}
+];
+let open = null;   // 카드를 눌러 펼친 항목
+const PERIODS = [['상반기',[1,2,3,4,5,6]], ['하반기',[7,8,9,10,11,12]], ['전체',[1,2,3,4,5,6,7,8,9,10,11,12]]];
+// 관리자 비밀번호: '비밀번호만들기.html' 에서 만든 값을 따옴표 안에 넣으면 입력 화면이 잠깁니다.
+// 화면만 가리는 간단한 잠금이며, 진짜 보안(로그인)은 아닙니다.
+let ADMIN_HASH = '';
+let unlocked = false;
+async function hashOf(text){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('sampyo-safety:'+text));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const KEY = 'sampyo-safety-v1';
+const MONTHS = [1,2,3,4,5,6,7,8,9,10,11,12];
+const NOW = new Date().getFullYear();
+const THIS_MONTH = new Date().getMonth()+1;
+const YEARS = [NOW-1, NOW, NOW+1];
+
+const $ = id => document.getElementById(id);
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+// data.js 의 실제 실적(있으면)에, 이 브라우저에서 직접 저장한 값을 덮어씁니다.
+const RECORDED = window.RECORDED || {};
+const HAS_RECORDED = Object.keys(RECORDED).length > 0;
+let saved = {...RECORDED, ...load()};     // { "연도|월|사업장번호": {항목:값} }
+let sample = Object.keys(saved).length === 0;
+let year = NOW, item = ITEMS[0].id, site = 0;
+
+function sampleValue(y,m,s,i){
+  if (y > NOW) return null;
+  const base = [3,18,7,5][i] || 5;
+  return Math.max(0, base + ((y*7 + m*5 + s*3 + i*11) % 7) - 3);
+}
+function get(y,m,s,id){
+  if (s === 0) return sum(UNITS.map(u=>get(y,m,u,id)));
+  if (sample) return sampleValue(y,m,s,ITEMS.findIndex(x=>x.id===id));
+  return saved[`${y}|${m}|${s}`]?.[id] ?? null;
+}
+// 입력값이 하나도 없으면 null (0과 미입력을 구분)
+const sum = list => { const v = list.filter(x => x !== null); return v.length ? v.reduce((a,b)=>a+b,0) : null; };
+const fmt = v => v === null ? '–' : v.toLocaleString('ko-KR');
+const monthTotal = (m,id) => get(year,m,0,id);
+
+function table(head, rows, foot){
+  const cells = (r,t) => r.map(c=>`<${t}>${c}</${t}>`).join('');
+  return `<table><thead><tr>${cells(head,'th')}</tr></thead><tbody>${rows.join('')}</tbody>`
+    + (foot ? `<tfoot><tr>${cells(foot,'td')}</tr></tfoot>` : '') + '</table>';
+}
+
+function chart(values, unit){
+  const W=900,H=240,L=40,B=24,T=36, max=Math.max(1,...values.map(v=>v||0));
+  const top = Math.ceil(max/5)*5, step=(W-L)/12, y=v=>H-B-(v/top)*(H-B-T);
+  let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 합계 막대그래프">`;
+  [0,top/2,top].forEach(t => out += `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e6eb"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${+t.toFixed(1)}</text>`);
+  values.forEach((v,i)=>{
+    const x=L+i*step+step/2, w=26;
+    out += `<g><title>${i+1}월: ${fmt(v)}${v===null?'':unit}</title><rect class="hit" x="${L+i*step}" y="0" width="${step}" height="${H}"/>`;
+    if (v) { const h=H-B-y(v), r=Math.min(4,h);
+      out += `<path class="bar" fill="var(--bar)" d="M${x-w/2},${H-B}v${-(h-r)}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}v${h-r}z"/>`; }
+    if (v !== null) out += `<text x="${x}" y="${y(v)-6}" text-anchor="middle">${fmt(v)}</text>`;
+    out += `<text x="${x}" y="${H-6}" text-anchor="middle">${i+1}월</text></g>`;
+  });
+  out += `<line x1="${L+6*step}" x2="${L+6*step}" y1="0" y2="${H-B}" stroke="#9aa3b2" stroke-dasharray="4 4"/><text x="${L+6*step-8}" y="12" text-anchor="end">상반기</text><text x="${L+6*step+8}" y="12">하반기</text>`;
+  return out + '</svg>';
+}
+
+// 사업장마다 상반기 · 하반기 · 전체 막대 3개를 색으로 구분
+const COLORS = ['#2a78d6','#eb6834','#4a3aa7'];
+function compare(rows, unit){
+  const W=900,H=300,L=40,B=28,T=24, max=Math.max(1,...rows.flatMap(r=>r.values.map(v=>v||0)));
+  const unitStep = 10 ** Math.floor(Math.log10(max)), top = Math.ceil(max/unitStep*2)/2*unitStep;
+  const step=(W-L)/rows.length, w=34, y=v=>H-B-(v/top)*(H-B-T);
+  let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="사업장별 상반기, 하반기, 전체 비교 막대그래프">`;
+  [0,top/2,top].forEach(t => out += `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e6eb"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${+t.toFixed(1)}</text>`);
+  rows.forEach((r,i)=>{
+    const mid = L+i*step+step/2;
+    r.values.forEach((v,k)=>{
+      const x = mid + (k-1)*(w+2) - w/2;
+      if (v) { const h=H-B-y(v), c=Math.min(4,h);
+        out += `<path class="bar" fill="${COLORS[k]}" d="M${x},${H-B}v${-(h-c)}q0,${-c} ${c},${-c}h${w-2*c}q${c},0 ${c},${c}v${h-c}z"><title>${r.name} ${PERIODS[k][0]}: ${fmt(v)}${unit}</title></path>`; }
+      if (v !== null) out += `<text x="${x+w/2}" y="${y(v)-6}" text-anchor="middle">${fmt(v)}</text>`;
+    });
+    out += `<text class="cat" x="${mid}" y="${H-8}" text-anchor="middle">${r.name}</text>`;
+  });
+  return out + '</svg>';
+}
+
+// ---- 사업장별 실적표: data.js 에 REPORT 가 있을 때만 보입니다 ----
+const HALF = ['상반기','하반기','전체'];
+function mailTable(title, badge, groups, foot, colors2){
+  const R = window.REPORT, order = R.order;
+  const headTotal = order.reduce((a,s)=>a+R.headcount[s],0);
+  const cols = groups.map(g => {
+    const bySite = order.map(s => ({s, v:g.values(s)}));          // v = [상,하,전체] | null
+    const has = bySite.filter(x=>x.v);
+    const base = has.reduce((a,x)=>a+R.headcount[x.s],0);
+    const total = [0,1,2].map(k=>has.reduce((a,x)=>a+x.v[k],0));
+    const avg = total.map(v=>base ? v/base : 0);
+    const max = Math.max(1e-9, ...has.flatMap(x=>x.v.map(v=>v/R.headcount[x.s])), ...avg);
+    return {g, bySite, total, avg, max, partial: has.length < order.length};
+  });
+  const bars = (c, ratios, total) => '<td class="bars">' + ratios.map((r,k)=>
+    `<div class="bar-row"><i style="width:${Math.round(r/c.max*65)}%;background:${c.g.colors[k]}"></i><span class="${!total && r < c.avg[k]-1e-9 ? 'low':''}">${c.g.ratio(r)}${total && c.partial ? '*':''}</span></div>`).join('') + '</td>';
+  const rows = order.map((s,i)=>`<tr><td><b>${SITES[s]}</b></td><td>${R.headcount[s]}</td>` + cols.map(c=>{
+    const v = c.bySite[i].v;
+    if (!v) return `<td class="low">${c.g.none}</td>`.repeat(3) + `<td class="bars low">${c.g.noneNote}</td>`;
+    return v.map((x,k)=>`<td>${k===2?'<b>':''}${fmt(x)}${k===2?'</b>':''}</td>`).join('') + bars(c, v.map(x=>x/R.headcount[s]), false);
+  }).join('') + '</tr>').join('');
+  const sumRow = `<tr><td>합계·평균</td><td>${headTotal}</td>` + cols.map(c=>c.total.map(x=>`<td>${fmt(x)}</td>`).join('') + bars(c, c.avg, true)).join('') + '</tr>';
+  const half = cls => HALF.map(h=>`<th class="${cls}">${h}</th>`).join('');
+  return `<section class="card mail" style="--g2:${colors2[0]};--s2:${colors2[1]}"><h2>${title}<small>${badge}</small></h2><div class="scroll"><table><thead>
+    <tr><th class="g1" rowspan="2">사업장</th><th class="g1" rowspan="2">인원<br>(명)</th><th class="g1" colspan="4">${groups[0].title}</th><th class="g2" colspan="4">${groups[1].title}</th></tr>
+    <tr>${half('')}<th>${groups[0].sub}</th>${half('s2')}<th class="s2">${groups[1].sub}</th></tr></thead>
+    <tbody>${rows}</tbody><tfoot>${sumRow}</tfoot></table></div><p>${foot}</p></section>`;
+}
+function renderReport(){
+  const R = window.REPORT;
+  if (!R || sample || year !== R.year) { $('report').innerHTML = ''; return; }
+  // 한 번도 입력이 없는 사업장은 null(미기재), 일부 기간만 빈 칸이면 0
+  const people = id => s => {
+    if (sum(MONTHS.map(m=>get(year,m,s,id))) === null) return null;
+    return PERIODS.map(([,months])=>sum(months.map(m=>get(year,m,s,id))) ?? 0);
+  };
+  const money = s => R.amount[s] && PERIODS.map(([,months])=>months.reduce((a,m)=>a+(R.amount[s][m-1]||0),0));
+  const BLUE = ['#9dbad5','#2b5d85','#7f7f7f'], GREEN = ['#b5d69b','#548235','#375623'];
+  const times = r => r.toFixed(1)+'회';
+  $('report').innerHTML =
+    mailTable('안전포상실적', R.asOf, [
+      {title:'포상인원(명) · 포상률', sub:'포상인원 ÷ 인원', values:people('award'), ratio:r=>(r*100).toFixed(1)+'%', colors:BLUE, none:'미기재', noneNote:'미기재'},
+      {title:'포상금액(원) · 1인당 금액', sub:'포상금액 ÷ 인원 (원)', values:money, ratio:r=>Math.round(r).toLocaleString('ko-KR'), colors:BLUE, none:'상품', noneNote:'금액 미기재 (상품)'}
+    ], '빨간 숫자는 평균보다 낮은 값입니다. * 금액 평균은 금액이 없는 사업장을 뺀 값입니다. 금액은 11/23 취합본 값이며 입력 화면에서 바뀌지 않습니다.', ['#2b5d85','#eef3f8'])
+  + mailTable('안전교육 평가·실습실적', R.asOf, [
+      {title:'① 교육 후 평가 인원(명) · 1인당 횟수', sub:'평가 인원 ÷ 인원', values:people('evaluation'), ratio:times, colors:BLUE, none:'미기재', noneNote:'평가 인원 미기재'},
+      {title:'② 실습·체험 인원(명) · 1인당 횟수', sub:'실습 인원 ÷ 인원', values:people('training'), ratio:times, colors:GREEN, none:'미기재', noneNote:'실습 인원 미기재'}
+    ], '빨간 숫자는 평균보다 낮은 값입니다. * 평균은 미기재 사업장을 뺀 값입니다.', ['#375623','#e2efda']);
+}
+
+function render(){
+  const cur = ITEMS.find(x=>x.id===item);
+  $('note').textContent = sample
+    ? '지금 보이는 숫자는 화면 확인용 가짜 예시입니다. 실제 실적을 저장하면 예시는 사라집니다.'
+    : (HAS_RECORDED ? '2026년 1~11월 실적입니다 (11월 23일 기준). 새로' : '') + ' 입력한 실적은 이 컴퓨터의 이 브라우저에만 저장됩니다. 다른 사업장과는 아직 공유되지 않습니다.';
+  $('toggleSample').textContent = sample ? '예시 숨기기' : '예시 보기';
+  $('toggleSample').hidden = HAS_RECORDED;
+
+  $('quick').innerHTML = UNITS.map(s=>{ const n=SITES[s]; return `<button class="site" data-site="${s}" aria-pressed="${s===site}"><b>${n}</b></button>`; }).join('');
+
+  $('statusTitle').textContent = `${THIS_MONTH}월 입력 현황${sample?' (예시)':''}`;
+  $('status').innerHTML = UNITS.map(s=>{ const n=SITES[s];
+    const done = ITEMS.some(x=>get(NOW,THIS_MONTH,s,x.id)!==null);
+    return `<li><span>${n}</span><span>${done?'✅ 입력':'⬜ 미입력'}</span></li>`; }).join('');
+
+  $('tiles').innerHTML = ITEMS.map(x=>`<button class="card tile" data-item="${x.id}" aria-pressed="${x.id===open}">
+    <i class="emoji" aria-hidden="true">${x.icon}</i><span>사업부 ${year}년 누계 · ${x.name}</span><strong>${fmt(sum(MONTHS.map(m=>monthTotal(m,x.id))))} <small>${x.unit}</small></strong></button>`).join('');
+
+  // 대시보드: 누른 항목의 상반기 · 하반기 · 전체
+  $('dash').innerHTML = !open ? '<p class="hint">위 카드를 누르면 상반기 · 하반기 · 전체 실적이 나옵니다.</p>' : [open].map(id=>{
+    const it = ITEMS.find(x=>x.id===id);
+    const sumOf = (s,months) => sum(months.map(m=>get(year,m,s,id)));
+    const legend = PERIODS.map(([label,months],i)=>`<span><i style="background:${COLORS[i]}"></i>${label} <strong>${fmt(sumOf(0,months))} <small>${it.unit}</small></strong></span>`).join('');
+    const rows = UNITS.map(s=>({name:SITES[s], values:PERIODS.map(([,months])=>sumOf(s,months))}));
+    return `<section class="card"><h2>${it.name} 실적 · ${year}년</h2><div class="legend">${legend}</div>
+      <div class="chart scroll">${compare(rows, it.unit)}</div>
+      <h3 class="monthly">월별 추이 (${it.unit})</h3><div class="chart scroll">${chart(MONTHS.map(m=>monthTotal(m,id)), it.unit)}</div></section>`;
+  }).join('');
+
+  const head = first => [first, ...MONTHS.map(m=>m+'월'), '누계'];
+  $('siteTitle').textContent = `사업장별 월별 ${cur.name} (${cur.unit})`;
+  $('siteTable').innerHTML = table(head('사업장'),
+    UNITS.map(s=>{ const n=SITES[s], v=MONTHS.map(m=>get(year,m,s,item));
+      return `<tr class="${s===site?'on':''}"><td><button class="link" data-site="${s}">${n}</button></td>${v.map(x=>`<td>${fmt(x)}</td>`).join('')}<td><b>${fmt(sum(v))}</b></td></tr>`; }),
+    ['사업부 합계', ...MONTHS.map(m=>fmt(monthTotal(m,item))), fmt(sum(MONTHS.map(m=>monthTotal(m,item))))]);
+
+  $('detailTitle').textContent = `${SITES[site]} 전체 항목`;
+  $('detailTable').innerHTML = table(head('항목'),
+    ITEMS.map(x=>{ const v=MONTHS.map(m=>get(year,m,site,x.id));
+      return `<tr><td>${x.name} (${x.unit})</td>${v.map(n=>`<td>${fmt(n)}</td>`).join('')}<td><b>${fmt(sum(v))}</b></td></tr>`; }));
+  renderReport();
+  animate();
+}
+
+// ---- 모션: 화면에 보이는 순간 그래프가 자라고 숫자가 올라갑니다 ----
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+  const node = el.firstChild, end = Number(node.textContent.replace(/[,\s]/g,''));
+  if (!end) return;
+  const start = performance.now();
+  const step = now => {
+    const k = Math.min(1, Math.max(0, (now-start)/1000));
+    node.textContent = Math.round(end*(1-(1-k)**3)).toLocaleString('ko-KR') + ' ';
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const seen = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target);
+  e.target.classList.replace('wait','go');
+  e.target.querySelectorAll('strong').forEach(countUp);
+}), {threshold:.15});
+function animate(){
+  if (still) return;
+  seen.disconnect();
+  [$('tiles'), ...$('dash').children].forEach(el => { el.classList.remove('go'); el.classList.add('wait'); seen.observe(el); });
+}
+
+// ---- 입력 화면: 예시가 아닌 저장된 값만 불러옵니다 ----
+function fillForm(){
+  const rec = saved[`${$('fYear').value}|${$('fMonth').value}|${$('fSite').value}`] || {};
+  ITEMS.forEach(x => $('f_'+x.id).value = rec[x.id] ?? '');
+  $('msg').textContent = '';
+}
+function show(input){
+  $('viewMain').hidden = input; $('viewInput').hidden = !input;
+  $(input?'navMain':'navInput').removeAttribute('aria-current');
+  $(input?'navInput':'navMain').setAttribute('aria-current','page');
+  const locked = !!ADMIN_HASH && !unlocked;
+  $('lock').hidden = !locked; $('entry').hidden = locked; $('pw').value = ''; $('lockMsg').textContent = '';
+  input ? fillForm() : render();
+  scrollTo(0,0);
+}
+
+const opts = (list,label,value) => list.map((v,i)=>`<option value="${value(v,i)}">${label(v,i)}</option>`).join('');
+$('year').innerHTML = $('fYear').innerHTML = opts(YEARS, y=>y+'년', y=>y);
+$('fSite').innerHTML = opts(UNITS, s=>SITES[s], s=>s);
+$('fMonth').innerHTML = opts(MONTHS, m=>m+'월', m=>m);
+$('fItems').innerHTML = ITEMS.map(x=>`<label>${x.name} (${x.unit})<input id="f_${x.id}" type="number" min="0" step="1" inputmode="numeric"></label>`).join('');
+$('year').value = $('fYear').value = year;
+$('fMonth').value = THIS_MONTH;
+
+$('lockForm').onsubmit = async e => {
+  e.preventDefault();
+  if (await hashOf($('pw').value) === ADMIN_HASH) { unlocked = true; show(true); }
+  else { $('lockMsg').textContent = '비밀번호가 맞지 않습니다.'; $('pw').value = ''; }
+};
+$('navMain').onclick = () => show(false);
+$('navInput').onclick = $('goInput').onclick = () => show(true);
+$('year').onchange = e => { year = +e.target.value; render(); };
+$('tiles').onclick = e => { const b=e.target.closest('[data-item]'); if(b){ item=b.dataset.item; open = open===item ? null : item; render(); if(open) $('tiles').scrollIntoView({behavior:'smooth'}); } };
+$('siteTable').onclick = e => { const b=e.target.closest('[data-site]'); if(b){ site=+b.dataset.site; render(); } };
+$('quick').onclick = e => { const b=e.target.closest('[data-site]'); if(b){ const s=+b.dataset.site; site = s===site ? 0 : s; render(); $('detailTitle').scrollIntoView({behavior:'smooth'}); } };
+$('toggleSample').onclick = () => { sample = !sample; render(); };
+['fSite','fYear','fMonth'].forEach(id => $(id).onchange = fillForm);
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const key = `${$('fYear').value}|${$('fMonth').value}|${$('fSite').value}`;
+  const rec = {};
+  ITEMS.forEach(x => { const v=$('f_'+x.id).value; if (v!=='') rec[x.id]=+v; });
+  const next = load();   // 직접 입력한 값만 저장 (data.js 값은 복사하지 않음)
+  if (Object.keys(rec).length || RECORDED[key]) next[key] = rec; else delete next[key];
+  try { localStorage.setItem(KEY, JSON.stringify(next)); }
+  catch { $('msg').textContent = '저장하지 못했습니다. 브라우저 저장 설정을 확인하세요.'; return; }
+  saved = {...RECORDED, ...next}; sample = false;
+  year = +$('fYear').value; $('year').value = year; site = +$('fSite').value;
+  $('msg').textContent = `저장했습니다: ${SITES[site]} ${year}년 ${$('fMonth').value}월`;
+};
+
+$('csv').onclick = () => {
+  const rows = [['연도','월','사업장', ...ITEMS.map(x=>`${x.name}(${x.unit})`)]];
+  UNITS.forEach(s=>MONTHS.forEach(m=>{ const n=SITES[s];
+    const v = ITEMS.map(x=>get(year,m,s,x.id));
+    if (v.some(x=>x!==null)) rows.push([year,m,n,...v.map(x=>x??'')]);
+  }));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));
+  a.download = `안전성숙도_${year}${sample?'_예시':''}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+render();
+</script>
+</body>
+</html>
