@@ -102,6 +102,8 @@
   /* 사업장별 실적표 (메일 본문 표 구성) */
   .mail h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .mail h2 small{font-size:13px;font-weight:400;color:var(--muted)}
+  .mail-key{justify-content:flex-end;margin:0 0 10px;font-size:13px}
+  .mail-key b{color:var(--strong)}
   .mail table{min-width:900px;font-size:13px}
   .mail th,.mail td,.mail th:first-child,.mail td:first-child{position:static;text-align:center;border:1px solid var(--rule);padding:8px}
   .mail thead th{background:var(--soft);color:var(--strong)}
@@ -403,7 +405,7 @@ function mailTable(title, badge, groups, foot, colors2){
   }).join('') + '</tr>').join('');
   const sumRow = `<tr><td>합계·평균</td><td>${headTotal}</td>` + cols.map(c=>c.total.map(x=>`<td>${fmt(x)}</td>`).join('') + bars(c, c.avg, true)).join('') + '</tr>';
   const half = cls => HALF.map(h=>`<th class="${cls}">${h}</th>`).join('');
-  return `<section class="card mail" style="--g2:${colors2[0]};--s2:${colors2[1]}"><h2>${title}<small>${badge}</small></h2><div class="scroll"><table><thead>
+  return `<section class="card mail" style="--g2:${colors2[0]};--s2:${colors2[1]}"><h2>${title}<small>${badge}</small></h2><div class="legend mail-key"><b>막대 색</b>${HALF.map((label,k)=>`<span><i style="background:${groups[0].colors[k]}"></i>${label}</span>`).join('')}<span><i style="background:var(--low)"></i>빨간 숫자: 평균보다 낮음</span></div><div class="scroll"><table><thead>
     <tr><th class="g1" rowspan="2">사업장</th><th class="g1" rowspan="2">인원<br>(명)</th><th class="g1" colspan="4">${groups[0].title}</th><th class="g2" colspan="4">${groups[1].title}</th></tr>
     <tr>${half('')}<th>${groups[0].sub}</th>${half('s2')}<th class="s2">${groups[1].sub}</th></tr></thead>
     <tbody>${rows}</tbody><tfoot>${sumRow}</tfoot></table></div><p>${foot}</p></section>`;
