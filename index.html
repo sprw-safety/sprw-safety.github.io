@@ -384,6 +384,8 @@ function compare(rows, unit){
 
 // ---- 사업장별 실적표: data.js 에 REPORT 가 있을 때만 보입니다 ----
 const HALF = ['상반기','하반기','전체'];
+// 비율 막대의 세 번째 값은 상반기와 하반기의 평균입니다
+const withMean = ([a, b]) => [a, b, (a + b) / 2];
 function mailTable(title, badge, groups, foot, colors2){
   const R = window.REPORT, order = R.order;
   const headTotal = order.reduce((a,s)=>a+R.headcount[s],0);
@@ -392,8 +394,8 @@ function mailTable(title, badge, groups, foot, colors2){
     const has = bySite.filter(x=>x.v);
     const base = has.reduce((a,x)=>a+R.headcount[x.s],0);
     const total = [0,1,2].map(k=>has.reduce((a,x)=>a+x.v[k],0));
-    const avg = total.map(v=>base ? v/base : 0);
-    const max = Math.max(1e-9, ...has.flatMap(x=>x.v.map(v=>v/R.headcount[x.s])), ...avg);
+    const avg = withMean(total.map(v=>base ? v/base : 0));
+    const max = Math.max(1e-9, ...has.flatMap(x=>withMean(x.v.map(v=>v/R.headcount[x.s]))), ...avg);
     return {g, bySite, total, avg, max, partial: has.length < order.length};
   });
   const bars = (c, ratios, total) => '<td class="bars">' + ratios.map((r,k)=>
@@ -401,11 +403,11 @@ function mailTable(title, badge, groups, foot, colors2){
   const rows = order.map((s,i)=>`<tr><td><b>${SITES[s]}</b></td><td>${R.headcount[s]}</td>` + cols.map(c=>{
     const v = c.bySite[i].v;
     if (!v) return `<td class="low">${c.g.none}</td>`.repeat(3) + `<td class="bars low">${c.g.noneNote}</td>`;
-    return v.map((x,k)=>`<td>${k===2?'<b>':''}${fmt(x)}${k===2?'</b>':''}</td>`).join('') + bars(c, v.map(x=>x/R.headcount[s]), false);
+    return v.map((x,k)=>`<td>${k===2?'<b>':''}${fmt(x)}${k===2?'</b>':''}</td>`).join('') + bars(c, withMean(v.map(x=>x/R.headcount[s])), false);
   }).join('') + '</tr>').join('');
   const sumRow = `<tr><td>합계·평균</td><td>${headTotal}</td>` + cols.map(c=>c.total.map(x=>`<td>${fmt(x)}</td>`).join('') + bars(c, c.avg, true)).join('') + '</tr>';
   const half = cls => HALF.map(h=>`<th class="${cls}">${h}</th>`).join('');
-  return `<section class="card mail" style="--g2:${colors2[0]};--s2:${colors2[1]}"><h2>${title}<small>${badge}</small></h2><div class="legend mail-key"><b>막대 색</b>${HALF.map((label,k)=>`<span><i style="background:${groups[0].colors[k]}"></i>${label}</span>`).join('')}<span><i style="background:var(--low)"></i>빨간 숫자: 평균보다 낮음</span></div><div class="scroll"><table><thead>
+  return `<section class="card mail" style="--g2:${colors2[0]};--s2:${colors2[1]}"><h2>${title}<small>${badge}</small></h2><div class="legend mail-key"><b>막대 색</b>${['상반기','하반기','상·하반기 평균'].map((label,k)=>`<span><i style="background:${groups[0].colors[k]}"></i>${label}</span>`).join('')}<span><i style="background:var(--low)"></i>빨간 숫자: 평균보다 낮음</span></div><div class="scroll"><table><thead>
     <tr><th class="g1" rowspan="2">사업장</th><th class="g1" rowspan="2">인원<br>(명)</th><th class="g1" colspan="4">${groups[0].title}</th><th class="g2" colspan="4">${groups[1].title}</th></tr>
     <tr>${half('')}<th>${groups[0].sub}</th>${half('s2')}<th class="s2">${groups[1].sub}</th></tr></thead>
     <tbody>${rows}</tbody><tfoot>${sumRow}</tfoot></table></div><p>${foot}</p></section>`;
