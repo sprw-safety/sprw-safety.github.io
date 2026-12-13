@@ -58,7 +58,7 @@
   .chart svg{width:100%;min-width:620px;height:auto;display:block}
   .chart text{font-size:12px;fill:var(--sub)}
   .chart .hit{fill:transparent}
-  .chart g:hover .bar{fill:#1c5cab}
+  .chart g:hover .bar{filter:brightness(.85)}
   .form{display:grid;gap:12px;max-width:440px}
   .form label{display:grid;gap:4px;font-size:13px;color:var(--sub)}
   #msg{color:#0b6b2b;font-size:14px;min-height:20px}
@@ -124,42 +124,48 @@
     @keyframes growX{from{transform:scaleX(0)}}
     @keyframes growY{from{transform:scaleY(0)}}
   }
-  #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tile::after{content:"실적 보기 ▾";display:block;margin-top:8px;font-size:12px;color:#0284c8}
-  .tile[aria-pressed="true"]{background:#e6f5fd}
-  .tile[aria-pressed="true"]::after{content:"닫기 ▴"}
-  .hint{margin:0 0 16px;font-size:14px;color:var(--sub);text-align:center}
-  @media (max-width:640px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  /* 실적 카드: 색 배경 + 움직이는 이모티콘 */
-  #tiles .tile{position:relative;overflow:hidden;border:0;border-radius:18px;padding:24px 24px 18px;color:#fff;box-shadow:0 8px 22px rgba(20,40,75,.18);transition:transform .25s,box-shadow .25s}
-  #tiles .tile:nth-child(1){background:linear-gradient(135deg,#25385f,#0b7fc4)}
-  #tiles .tile:nth-child(2){background:linear-gradient(135deg,#0b6e69,#1a5f9e)}
-  #tiles .tile:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(20,40,75,.28)}
-  #tiles .tile[aria-pressed="true"]{outline:4px solid #ffd84d;outline-offset:2px}
-  #tiles .tile span{color:#e3eefb;font-size:15px}
-  #tiles .tile strong{font-size:42px}
-  #tiles .tile::after{color:#ffd84d;font-weight:700;font-size:13px}
-  .tile .emoji{position:absolute;right:20px;top:50%;margin-top:-34px;font-style:normal;font-size:52px;line-height:68px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
-  @media (max-width:640px){#tiles .tile .emoji{font-size:28px;right:10px;top:10px;margin:0;line-height:1}#tiles .tile{padding:18px 14px}#tiles .tile strong{font-size:30px}}
+  /* 실적 요약: 카드 세 장 대신 한 줄로 이어진 지표 */
+  :root{--paper:#fdfdfe;--tint:#eef4fb;--rule:#dde3ec;--strong:#16243f;--muted:#5b6578;--accent:#0b5cad;--ref:#a7bbd6}
+  .hint{margin:0 0 16px;font-size:14px;color:var(--muted);text-align:center}
+  #tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
+  #tiles .tile{position:relative;border:0;border-radius:0;box-shadow:none;background:var(--paper);text-align:left;font:inherit;color:var(--strong);cursor:pointer;padding:22px 24px 18px;transition:background-color .2s ease-out}
+  #tiles .tile+.tile{border-left:1px solid var(--rule)}
+  #tiles .tile:hover{background:var(--tint)}
+  #tiles .tile:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  #tiles .tile[aria-pressed="true"]{background:var(--tint);box-shadow:inset 0 -3px 0 var(--accent)}
+  .tile .label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+  .tile .label svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tile .label em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
+  #tiles .tile strong{display:block;font-size:44px;line-height:1.25;margin-top:8px;font-variant-numeric:tabular-nums}
+  #tiles .tile strong small{font-size:17px;font-weight:400;color:var(--muted)}
+  .tile .halves{display:flex;gap:24px;margin-top:8px;font-size:13px;color:var(--muted)}
+  .halves b{margin-left:4px;color:var(--strong);font-variant-numeric:tabular-nums}
+  #tiles .tile::after{content:"사업장별 보기";display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent)}
+  #tiles .tile[aria-pressed="true"]::after{content:"닫기"}
+  @media (max-width:700px){#tiles{grid-template-columns:minmax(0,1fr)}#tiles .tile+.tile{border-left:0;border-top:1px solid var(--rule)}}
+  /* 사업장별 비교: 상반기와 하반기 막대를 나란히, 오른쪽에 전체 */
+  section.panel{padding:24px;box-shadow:none;border:1px solid var(--rule)}
+  .panel-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .panel-head h2{margin:0;font-size:20px;color:var(--strong)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--muted)}
+  .legend>span{display:flex;align-items:center;gap:8px}
+  .legend i{width:12px;height:12px;border-radius:2px}
+  .legend strong{font-size:18px;color:var(--strong);font-variant-numeric:tabular-nums}
+  .srow{display:grid;grid-template-columns:130px minmax(0,1fr) 90px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+  .srow>b{font-size:15px;color:var(--strong)}
+  .pair{display:grid;gap:3px}
+  .line{display:flex;align-items:center;gap:8px;font-size:12px;line-height:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .line i{display:block;height:14px;flex:none;border-radius:0 2px 2px 0}
+  .srow>strong{text-align:right;font-size:22px;color:var(--strong);font-variant-numeric:tabular-nums}
+  .srow>strong small{font-size:13px;font-weight:400;color:var(--muted)}
+  @media (max-width:640px){section.panel{padding:16px}.srow{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.srow .pair{grid-column:1/-1;grid-row:2}.srow>strong{grid-column:2;grid-row:1}}
   @media (prefers-reduced-motion:no-preference){
-    .tile .emoji{animation:bounce 1.8s ease-in-out infinite}
-    #tiles .tile:nth-child(2) .emoji{animation-delay:.6s}
-    #tiles .tile:hover .emoji{animation:wiggle .6s ease-in-out infinite}
-    #tiles .tile::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);animation:shine 4s ease-in-out infinite}
-    @keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.08)}}
-    @keyframes wiggle{0%,100%{transform:rotate(-12deg) scale(1.15)}50%{transform:rotate(12deg) scale(1.15)}}
-    @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+    .line i{transform-origin:left}
+    .wait .line i{transform:scaleX(0)}
+    .go .line i{animation:growX .8s cubic-bezier(.16,1,.3,1) both}
   }
-  .legend{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;margin:4px 0 10px;font-size:15px}
-  .legend span{display:flex;align-items:center;gap:8px}
-  .legend i{width:16px;height:16px;border-radius:4px}
-  .legend strong{font-size:22px;color:var(--navy)}
   .chart text.cat{font-size:14px;font-weight:700;fill:var(--ink)}
   /* 사업장별 실적표 */
-  #tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  #tiles .tile:nth-child(3){background:linear-gradient(135deg,#375623,#2f7d6d)}
-  #tiles .tile:nth-child(3) .emoji{animation-delay:1.2s}
-  #tiles .tile span{word-break:keep-all}
   .mail h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .mail h2 small{font-size:13px;border:2px solid #2b5d85;color:#2b5d85;border-radius:4px;padding:2px 10px}
   .mail table{min-width:900px;font-size:13px}
@@ -273,6 +279,12 @@ const ITEMS = [
   {id:'evaluation', name:'교육평가',    unit:'명', icon:'📝'},
   {id:'training', name:'실습교육',      unit:'명', icon:'🦺'}
 ];
+// 카드의 선 아이콘
+const ICONS = {
+  award: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/>',
+  evaluation: '<path d="M9 5H6v15h12V5h-3M9 3h6v4H9zM9 14l2 2 4-4"/>',
+  training: '<path d="M8 3 4 6v15h16V6l-4-3-4 7zM4 15h16"/>'
+};
 let open = null;   // 카드를 눌러 펼친 항목
 const PERIODS = [['상반기',[1,2,3,4,5,6]], ['하반기',[7,8,9,10,11,12]], ['전체',[1,2,3,4,5,6,7,8,9,10,11,12]]];
 // 관리자 비밀번호: '비밀번호만들기.html' 에서 만든 값을 따옴표 안에 넣으면 입력 화면이 잠깁니다.
@@ -327,34 +339,24 @@ function chart(values, unit){
   values.forEach((v,i)=>{
     const x=L+i*step+step/2, w=26;
     out += `<g><title>${i+1}월: ${fmt(v)}${v===null?'':unit}</title><rect class="hit" x="${L+i*step}" y="0" width="${step}" height="${H}"/>`;
-    if (v) { const h=H-B-y(v), r=Math.min(4,h);
-      out += `<path class="bar" fill="var(--bar)" d="M${x-w/2},${H-B}v${-(h-r)}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}v${h-r}z"/>`; }
+    if (v) { const h=H-B-y(v), r=Math.min(2,h);
+      out += `<path class="bar" fill="${COLORS[i<6?0:1]}" d="M${x-w/2},${H-B}v${-(h-r)}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}v${h-r}z"/>`; }
     if (v !== null) out += `<text x="${x}" y="${y(v)-6}" text-anchor="middle">${fmt(v)}</text>`;
     out += `<text x="${x}" y="${H-6}" text-anchor="middle">${i+1}월</text></g>`;
   });
-  out += `<line x1="${L+6*step}" x2="${L+6*step}" y1="0" y2="${H-B}" stroke="#9aa3b2" stroke-dasharray="4 4"/><text x="${L+6*step-8}" y="12" text-anchor="end">상반기</text><text x="${L+6*step+8}" y="12">하반기</text>`;
+  out += `<line x1="${L+6*step}" x2="${L+6*step}" y1="0" y2="${H-B}" stroke="#9aa3b2"/><text x="${L+6*step-8}" y="12" text-anchor="end">상반기</text><text x="${L+6*step+8}" y="12">하반기</text>`;
   return out + '</svg>';
 }
 
-// 사업장마다 상반기 · 하반기 · 전체 막대 3개를 색으로 구분
-const COLORS = ['#2a78d6','#eb6834','#4a3aa7'];
+// 사업장마다 상반기(연한 색)와 하반기(진한 색) 막대를 나란히 두고, 오른쪽에 전체를 적습니다
+const COLORS = ['#a7bbd6','#0b5cad'];
 function compare(rows, unit){
-  const W=900,H=300,L=40,B=28,T=24, max=Math.max(1,...rows.flatMap(r=>r.values.map(v=>v||0)));
-  const unitStep = 10 ** Math.floor(Math.log10(max)), top = Math.ceil(max/unitStep*2)/2*unitStep;
-  const step=(W-L)/rows.length, w=34, y=v=>H-B-(v/top)*(H-B-T);
-  let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="사업장별 상반기, 하반기, 전체 비교 막대그래프">`;
-  [0,top/2,top].forEach(t => out += `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e6eb"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${+t.toFixed(1)}</text>`);
-  rows.forEach((r,i)=>{
-    const mid = L+i*step+step/2;
-    r.values.forEach((v,k)=>{
-      const x = mid + (k-1)*(w+2) - w/2;
-      if (v) { const h=H-B-y(v), c=Math.min(4,h);
-        out += `<path class="bar" fill="${COLORS[k]}" d="M${x},${H-B}v${-(h-c)}q0,${-c} ${c},${-c}h${w-2*c}q${c},0 ${c},${c}v${h-c}z"><title>${r.name} ${PERIODS[k][0]}: ${fmt(v)}${unit}</title></path>`; }
-      if (v !== null) out += `<text x="${x+w/2}" y="${y(v)-6}" text-anchor="middle">${fmt(v)}</text>`;
-    });
-    out += `<text class="cat" x="${mid}" y="${H-8}" text-anchor="middle">${r.name}</text>`;
-  });
-  return out + '</svg>';
+  const max = Math.max(1, ...rows.flatMap(r=>r.values.slice(0,2).map(v=>v||0)));
+  return rows.map(r => {
+    const [first, second, total] = r.values;
+    const lines = [first, second].map((v,k)=>`<div class="line" aria-label="${PERIODS[k][0]} ${fmt(v)}${unit}"><i style="width:calc((100% - 48px) * ${(v||0)/max});background:${COLORS[k]}"></i>${fmt(v)}</div>`).join('');
+    return `<div class="srow"><b>${r.name}</b><div class="pair">${lines}</div><strong>${fmt(total)} <small>${total===null?'':unit}</small></strong></div>`;
+  }).join('');
 }
 
 // ---- 사업장별 실적표: data.js 에 REPORT 가 있을 때만 보입니다 ----
@@ -422,17 +424,20 @@ function render(){
     const done = ITEMS.some(x=>get(NOW,THIS_MONTH,s,x.id)!==null);
     return `<li><span>${n}</span><span>${done?'✅ 입력':'⬜ 미입력'}</span></li>`; }).join('');
 
-  $('tiles').innerHTML = ITEMS.map(x=>`<button class="card tile" data-item="${x.id}" aria-pressed="${x.id===open}">
-    <i class="emoji" aria-hidden="true">${x.icon}</i><span>사업부 ${year}년 누계 · ${x.name}</span><strong>${fmt(sum(MONTHS.map(m=>monthTotal(m,x.id))))} <small>${x.unit}</small></strong></button>`).join('');
+  $('tiles').innerHTML = ITEMS.map(x=>{
+    const [a, b, all] = PERIODS.map(([,months])=>sum(months.map(m=>monthTotal(m,x.id))));
+    return `<button class="card tile" data-item="${x.id}" aria-pressed="${x.id===open}">
+    <span class="label"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[x.id]}</svg>${x.name}<em>${year}년 누계</em></span><strong>${fmt(all)} <small>${x.unit}</small></strong>
+    <span class="halves"><span>상반기<b>${fmt(a)}</b></span><span>하반기<b>${fmt(b)}</b></span></span></button>`; }).join('');
 
   // 대시보드: 누른 항목의 상반기 · 하반기 · 전체
   $('dash').innerHTML = !open ? '<p class="hint">위 카드를 누르면 상반기 · 하반기 · 전체 실적이 나옵니다.</p>' : [open].map(id=>{
     const it = ITEMS.find(x=>x.id===id);
     const sumOf = (s,months) => sum(months.map(m=>get(year,m,s,id)));
-    const legend = PERIODS.map(([label,months],i)=>`<span><i style="background:${COLORS[i]}"></i>${label} <strong>${fmt(sumOf(0,months))} <small>${it.unit}</small></strong></span>`).join('');
+    const legend = PERIODS.map(([label,months],i)=>`<span>${i<2?`<i style="background:${COLORS[i]}"></i>`:''}${label} <strong>${fmt(sumOf(0,months))} <small>${it.unit}</small></strong></span>`).join('');
     const rows = UNITS.map(s=>({name:SITES[s], values:PERIODS.map(([,months])=>sumOf(s,months))}));
-    return `<section class="card"><h2>${it.name} 실적 · ${year}년</h2><div class="legend">${legend}</div>
-      <div class="chart scroll">${compare(rows, it.unit)}</div>
+    return `<section class="card panel"><div class="panel-head"><h2>${year}년 ${it.name} 실적</h2><div class="legend">${legend}</div></div>
+      <div>${compare(rows, it.unit)}</div>
       <h3 class="monthly">월별 추이 (${it.unit})</h3><div class="chart scroll">${chart(MONTHS.map(m=>monthTotal(m,id)), it.unit)}</div></section>`;
   }).join('');
 
