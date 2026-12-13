@@ -99,32 +99,43 @@
   td .link{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   tr.on td{background:var(--tint)}
 
-  /* 사업장별 실적표 (메일 본문 표 구성) */
-  .mail h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  /* 사업장별 실적표: 흰 바탕, 가로선, 가는 막대 */
+  .mail{--low:#b4452f;padding:28px}
+  .mail h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:20px;margin-bottom:8px}
   .mail h2 small{font-size:13px;font-weight:400;color:var(--muted)}
-  .mail-key{justify-content:flex-end;margin:0 0 10px;font-size:13px}
-  .mail-key b{color:var(--strong)}
-  .mail table{min-width:900px;font-size:13px}
-  .mail th,.mail td,.mail th:first-child,.mail td:first-child{position:static;text-align:center;border:1px solid var(--rule);padding:8px}
-  .mail thead th{background:var(--soft);color:var(--strong)}
-  .mail thead th.g1{background:var(--accent);color:var(--paper);border-color:var(--accent);font-size:14px}
-  .mail thead th.g2{background:var(--g2);color:var(--paper);border-color:var(--g2);font-size:14px}
-  .mail thead th.s2{background:var(--s2);color:var(--strong)}
-  .mail tfoot td,.mail tfoot td:first-child{background:var(--sum)}
-  .mail td.bars{width:19%;min-width:150px;text-align:left}
-  .mail .bar-row{display:flex;align-items:center;gap:6px;line-height:15px;font-size:11px;font-weight:700}
-  .mail .bar-row i{height:9px;flex:none;border-radius:0 2px 2px 0}
-  .mail .low{color:var(--low)}
-  .mail p{margin:12px 0 0;font-size:12px;color:var(--muted)}
-
+  .mail-key{justify-content:flex-end;gap:8px 20px;margin:0 0 16px;font-size:12px}
+  .mail-key b{font-weight:400}
+  .legend.mail-key i{width:16px;height:6px;border-radius:3px}
+  .mail table{min-width:900px;font-size:14px}
+  .mail th,.mail td,.mail th:first-child,.mail td:first-child{position:static;text-align:right;border:0;border-bottom:1px solid var(--rule);padding:14px 10px;background:transparent}
+  .mail th:first-child,.mail td:first-child{text-align:left}
+  .mail thead th{font-size:12px;font-weight:400;color:var(--muted);padding-top:8px;padding-bottom:8px}
+  .mail thead th.g1,.mail thead th.g2{text-align:left;font-size:13px;font-weight:700;color:var(--strong);border-bottom:1px solid var(--strong)}
+  .mail thead tr:first-child th[rowspan]{vertical-align:bottom;border-bottom:1px solid var(--strong)}
+  .mail thead tr+tr th{border-bottom:1px solid var(--strong)}
+  .mail thead tr+tr th:nth-child(4n){text-align:left;padding-left:20px}
+  .mail thead tr+tr th:first-child{text-align:right;border-bottom:1px solid var(--strong)}
+  .mail tbody td:first-child b{color:var(--strong)}
+  .mail tbody td:nth-child(2){color:var(--muted)}
+  .mail tbody td:nth-child(5),.mail tbody td:nth-child(9),.mail thead tr+tr th:nth-child(3),.mail thead tr+tr th:nth-child(7){background:var(--soft);color:var(--strong)}
+  .mail tbody td:nth-child(7),.mail tfoot td:nth-child(7),.mail thead th.g2,.mail thead tr+tr th:nth-child(5){padding-left:32px}
+  .mail tbody tr:hover td{background:var(--tint)}
+  .mail tfoot td,.mail tfoot td:first-child{border-top:1px solid var(--strong);border-bottom:1px solid var(--strong);color:var(--strong);font-weight:700}
+  .mail td.bars{width:18%;min-width:150px;text-align:left;padding-left:20px}
+  .mail .bar-row{display:flex;align-items:center;gap:8px;line-height:17px;font-size:12px;font-weight:400;color:var(--ink)}
+  .mail .bar-row i{height:6px;flex:none;border-radius:0 3px 3px 0}
+  .mail .bar-row:last-child{font-weight:700;color:var(--strong)}
+  .mail td.low{color:var(--muted);font-size:13px}
+  .mail .bar-row .low{color:var(--low)}
+  .mail p{margin:16px 0 0;font-size:12px;color:var(--muted)}
   /* 사업장 사진 */
   .sites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin:var(--sec) 0 var(--gap)}
   .site{position:relative;height:140px;border:0;border-radius:var(--r);overflow:hidden;padding:0;font:inherit;color:var(--paper);cursor:pointer;background:var(--strong) center/cover}
-  .site:nth-child(1){background-image:url('main_banner01.jpg')}
-  .site:nth-child(2){background-image:url('main_banner02.jpg')}
-  .site:nth-child(3){background-image:url('main_banner03.jpg')}
-  .site:nth-child(4){background-image:url('main_banner04.jpg')}
-  .site:nth-child(5){background-image:url('main_banner05.jpg')}
+  .site:nth-child(1){background-image:url('site_osong.jpg')}
+  .site:nth-child(2){background-image:url('site_pst.jpg')}
+  .site:nth-child(3){background-image:url('site_jeolla.jpg')}
+  .site:nth-child(4){background-image:url('site_sinansan.jpg')}
+  .site:nth-child(5){background-image:url('site_pantrack.jpg')}
   .site b{position:absolute;left:0;right:0;bottom:0;padding:32px 4px 12px;background:linear-gradient(transparent,rgba(13,26,48,.92))}
   .site:hover b,.site[aria-pressed="true"] b{background:linear-gradient(transparent,var(--accent) 80%)}
 
@@ -421,7 +432,7 @@ function renderReport(){
     return PERIODS.map(([,months])=>sum(months.map(m=>get(year,m,s,id))) ?? 0);
   };
   const money = s => R.amount[s] && PERIODS.map(([,months])=>months.reduce((a,m)=>a+(R.amount[s][m-1]||0),0));
-  const BLUE = ['#a7bbd6','#0b5cad','#16243f'], GREEN = BLUE;   // 상반기, 하반기, 전체
+  const BLUE = ['#b7c9dd','#4a7db5','#1b2b4b'], GREEN = BLUE;   // 상반기, 하반기, 전체
   const times = r => r.toFixed(1)+'회';
   $('report').innerHTML =
     mailTable('안전포상실적', R.asOf, [
