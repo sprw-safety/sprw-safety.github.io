@@ -100,7 +100,7 @@
   tr.on td{background:var(--tint)}
 
   /* 사업장별 실적표: 흰 바탕, 가로선, 가는 막대 */
-  .mail{--low:#b4452f;padding:28px}
+  .mail{--low:#a8434f;padding:28px}
   .mail h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:20px;margin-bottom:8px}
   .mail h2 small{font-size:13px;font-weight:400;color:var(--muted)}
   .mail-key{justify-content:flex-end;gap:8px 20px;margin:0 0 16px;font-size:12px}
@@ -383,7 +383,7 @@ function chart(values, unit){
 }
 
 // 사업장마다 상반기(연한 색)와 하반기(진한 색) 막대를 나란히 두고, 오른쪽에 전체를 적습니다
-const COLORS = ['#a7bbd6','#0b5cad'];
+const COLORS = ['#3b6ea8','#c98a3e'];
 function compare(rows, unit){
   const max = Math.max(1, ...rows.flatMap(r=>r.values.slice(0,2).map(v=>v||0)));
   return rows.map(r => {
@@ -432,7 +432,7 @@ function renderReport(){
     return PERIODS.map(([,months])=>sum(months.map(m=>get(year,m,s,id))) ?? 0);
   };
   const money = s => R.amount[s] && PERIODS.map(([,months])=>months.reduce((a,m)=>a+(R.amount[s][m-1]||0),0));
-  const BLUE = ['#b7c9dd','#4a7db5','#1b2b4b'], GREEN = BLUE;   // 상반기, 하반기, 전체
+  const BLUE = ['#3b6ea8','#c98a3e','#7d579c'], GREEN = BLUE;   // 상반기, 하반기, 전체
   const times = r => r.toFixed(1)+'회';
   $('report').innerHTML =
     mailTable('안전포상실적', R.asOf, [
