@@ -263,6 +263,38 @@
     @keyframes spin{to{transform:rotate(360deg)}}
     @keyframes draw{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
   }
+
+  /* 딥 네이비 */
+  :root {
+    color-scheme:dark;
+    --page:#101a28; --paper:#1b2a3e; --soft:#243750; --tint:#253d59; --rule:#3b506c;
+    --strong:#f2f6ff; --ink:#e5ecf8; --muted:#b2c3d9; --accent:#98ccff;
+    --warn-bg:#312d26; --warn-rule:#65543d; --sum:#293e58;
+    --ok:#8cdbb4; --ref:#90aecf;
+  }
+  body {background:var(--page)}
+  header {background:#152237}
+  .brand img {background:#d7e2ee;border:0;border-radius:6px;padding:5px 8px}
+  .boxes {background:var(--paper)}
+  footer {background:#142238}
+  .hero p, .site b {color:#fff}
+  .btn.primary {color:#12263c}
+  .btn.primary:hover {background:#b6daff;color:#12263c}
+  select, input, .btn {border-color:#536986}
+  .dashboard-sections a {--menu-accent:#a0cbfc;--menu-soft:#263c57;border-color:#405573}
+  .dashboard-sections a[href="#riskManagement"] {--menu-accent:#ffd084;--menu-soft:#3b3027}
+  .dashboard-sections a[aria-current] {border-color:#6d98c7}
+  #tiles .tile {background:var(--paper)}
+  #tiles .tile:hover, #tiles .tile[aria-pressed="true"] {background:var(--tint)}
+  .mail {--low:#ffa5ad}
+  .mail tbody tr:nth-child(even):not(:hover) td:not(:nth-child(5)):not(:nth-child(9)) {background:#202f45}
+  .legend i[style*="#3b6ea8"], .line i[style*="#3b6ea8"], .bar-row i[style*="#3b6ea8"] {background:#79b6f1!important}
+  .legend i[style*="#c98a3e"], .line i[style*="#c98a3e"], .bar-row i[style*="#c98a3e"] {background:#efb56e!important}
+  .legend i[style*="#7d579c"], .bar-row i[style*="#7d579c"] {background:#c4a1e9!important}
+  .chart rect[fill="#3b6ea8"] {fill:#79b6f1}
+  .chart rect[fill="#c98a3e"] {fill:#efb56e}
+  .site {background-color:#12243a}
+  .site:hover b, .site[aria-pressed="true"] b {background:linear-gradient(transparent,#1e4673 80%)}
 </style>
 </head>
 <body>
