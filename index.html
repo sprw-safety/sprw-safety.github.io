@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="navy">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>삼표레일웨이 안전활동</title>
+  <script>
+    try {
+      if (localStorage.getItem("sprw-dashboard-theme") === "original") document.documentElement.dataset.theme = "original";
+    } catch {}
+  </script>
 <style>
   /* 색, 모서리, 간격은 여기서만 정합니다 (Hallmark, taste-skill 지침) */
   :root{
@@ -265,36 +270,44 @@
   }
 
   /* 딥 네이비 */
-  :root {
+  :root[data-theme="navy"] {
     color-scheme:dark;
     --page:#101a28; --paper:#1b2a3e; --soft:#243750; --tint:#253d59; --rule:#3b506c;
     --strong:#f2f6ff; --ink:#e5ecf8; --muted:#b2c3d9; --accent:#98ccff;
     --warn-bg:#312d26; --warn-rule:#65543d; --sum:#293e58;
     --ok:#8cdbb4; --ref:#90aecf;
   }
-  body {background:var(--page)}
-  header {background:#152237}
-  .brand img {background:#d7e2ee;border:0;border-radius:6px;padding:5px 8px}
-  .boxes {background:var(--paper)}
-  footer {background:#142238}
-  .hero p, .site b {color:#fff}
-  .btn.primary {color:#12263c}
-  .btn.primary:hover {background:#b6daff;color:#12263c}
-  select, input, .btn {border-color:#536986}
-  .dashboard-sections a {--menu-accent:#a0cbfc;--menu-soft:#263c57;border-color:#405573}
-  .dashboard-sections a[href="#riskManagement"] {--menu-accent:#ffd084;--menu-soft:#3b3027}
-  .dashboard-sections a[aria-current] {border-color:#6d98c7}
-  #tiles .tile {background:var(--paper)}
-  #tiles .tile:hover, #tiles .tile[aria-pressed="true"] {background:var(--tint)}
-  .mail {--low:#ffa5ad}
-  .mail tbody tr:nth-child(even):not(:hover) td:not(:nth-child(5)):not(:nth-child(9)) {background:#202f45}
-  .legend i[style*="#3b6ea8"], .line i[style*="#3b6ea8"], .bar-row i[style*="#3b6ea8"] {background:#79b6f1!important}
-  .legend i[style*="#c98a3e"], .line i[style*="#c98a3e"], .bar-row i[style*="#c98a3e"] {background:#efb56e!important}
-  .legend i[style*="#7d579c"], .bar-row i[style*="#7d579c"] {background:#c4a1e9!important}
-  .chart rect[fill="#3b6ea8"] {fill:#79b6f1}
-  .chart rect[fill="#c98a3e"] {fill:#efb56e}
-  .site {background-color:#12243a}
-  .site:hover b, .site[aria-pressed="true"] b {background:linear-gradient(transparent,#1e4673 80%)}
+  html[data-theme="navy"] body {background:var(--page)}
+  html[data-theme="navy"] header {background:#152237}
+  html[data-theme="navy"] .brand img {background:#d7e2ee;border:0;border-radius:6px;padding:5px 8px}
+  html[data-theme="navy"] .boxes {background:var(--paper)}
+  html[data-theme="navy"] footer {background:#142238}
+  html[data-theme="navy"] .hero p, html[data-theme="navy"] .site b {color:#fff}
+  html[data-theme="navy"] .btn.primary {color:#12263c}
+  html[data-theme="navy"] .btn.primary:hover {background:#b6daff;color:#12263c}
+  html[data-theme="navy"] select, html[data-theme="navy"] input, html[data-theme="navy"] .btn {border-color:#536986}
+  html[data-theme="navy"] .dashboard-sections a {--menu-accent:#a0cbfc;--menu-soft:#263c57;border-color:#405573}
+  html[data-theme="navy"] .dashboard-sections a[href="#riskManagement"] {--menu-accent:#ffd084;--menu-soft:#3b3027}
+  html[data-theme="navy"] .dashboard-sections a[aria-current] {border-color:#6d98c7}
+  html[data-theme="navy"] #tiles .tile {background:var(--paper)}
+  html[data-theme="navy"] #tiles .tile:hover, html[data-theme="navy"] #tiles .tile[aria-pressed="true"] {background:var(--tint)}
+  html[data-theme="navy"] .mail {--low:#ffa5ad}
+  html[data-theme="navy"] .mail tbody tr:nth-child(even):not(:hover) td:not(:nth-child(5)):not(:nth-child(9)) {background:#202f45}
+  html[data-theme="navy"] .legend i[style*="#3b6ea8"], html[data-theme="navy"] .line i[style*="#3b6ea8"], html[data-theme="navy"] .bar-row i[style*="#3b6ea8"] {background:#79b6f1!important}
+  html[data-theme="navy"] .legend i[style*="#c98a3e"], html[data-theme="navy"] .line i[style*="#c98a3e"], html[data-theme="navy"] .bar-row i[style*="#c98a3e"] {background:#efb56e!important}
+  html[data-theme="navy"] .legend i[style*="#7d579c"], html[data-theme="navy"] .bar-row i[style*="#7d579c"] {background:#c4a1e9!important}
+  html[data-theme="navy"] .chart rect[fill="#3b6ea8"] {fill:#79b6f1}
+  html[data-theme="navy"] .chart rect[fill="#c98a3e"] {fill:#efb56e}
+  html[data-theme="navy"] .site {background-color:#12243a}
+  html[data-theme="navy"] .site:hover b, html[data-theme="navy"] .site[aria-pressed="true"] b {background:linear-gradient(transparent,#1e4673 80%)}
+
+  header .wrap>nav{margin-left:auto}
+  .site-theme{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:9px;background:var(--soft)}
+  .site-theme button{white-space:nowrap;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;line-height:1.25;cursor:pointer}
+  .site-theme button:hover{color:var(--strong)}
+  .site-theme button[aria-pressed="true"]{background:var(--strong);color:var(--paper)}
+  @media(max-width:640px){header .wrap{column-gap:8px;row-gap:4px}header .wrap>nav{margin-left:0}header nav button{padding-inline:9px;font-size:14px}.site-theme{margin-left:auto;margin-bottom:4px}.site-theme button{padding:6px 7px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -305,6 +318,10 @@
       <button id="navMain" aria-current="page">실적 현황</button>
       <button id="navInput">실적 입력</button>
     </nav>
+    <div class="site-theme" id="siteTheme" role="group" aria-label="화면 테마">
+      <button type="button" data-theme-choice="original" aria-pressed="false">기본</button>
+      <button type="button" data-theme-choice="navy" aria-pressed="true">딥 네이비</button>
+    </div>
   </div>
 </header>
 
@@ -724,6 +741,23 @@ $('csv').onclick = () => {
   a.click();
   URL.revokeObjectURL(a.href);
 };
+
+function setDashboardTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const analytics = $("analytics");
+  if (analytics) analytics.dataset.theme = theme;
+  for (const button of $("siteTheme").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", button.dataset.themeChoice === theme);
+  }
+}
+$("siteTheme").addEventListener("click", event => {
+  const button = event.target.closest("button[data-theme-choice]");
+  if (!button) return;
+  const theme = button.dataset.themeChoice;
+  setDashboardTheme(theme);
+  try { localStorage.setItem("sprw-dashboard-theme", theme); } catch {}
+});
+setDashboardTheme(document.documentElement.dataset.theme);
 
 function selectDashboardSection() {
   if (location.hash && location.hash !== '#safetyMaturity' && location.hash !== '#riskManagement') return;
