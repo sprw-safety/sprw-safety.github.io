@@ -49,6 +49,20 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-size:16px;font-weight:700}
   .btn.primary:hover{background:#094c8f}
 
+  .risk-shortcut{display:inline-block;text-decoration:none}
+  /* 위험관리 */
+  #riskManagement{margin-top:var(--gap)}
+  .risk-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+  .risk-panel{min-width:0;border-top:1px solid var(--rule);padding-top:14px}
+  .risk-panel h3{color:var(--strong);font-size:16px}
+  .risk-basis{margin:4px 0 12px;font-size:13px;color:var(--muted)}
+  .risk-metrics{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 12px;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+  .risk-metrics strong{color:var(--strong);font-size:18px}
+  .risk-panel tbody th{font-weight:400}
+  .risk-panel tfoot th{background:var(--sum);border-bottom:0}
+  .risk-panel .scroll:focus-visible{outline-offset:-3px}
+  @media (max-width:920px){.risk-panels{grid-template-columns:minmax(0,1fr)}}
+
   /* 묶음 상자: 그림자 없이 가는 선 하나 */
   .card{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:24px}
   section.card{margin-bottom:var(--gap)}
@@ -238,10 +252,56 @@
         <select id="year" aria-label="연도"></select>
         <button class="btn" id="csv">엑셀용 파일 내려받기</button>
         <button class="btn" id="toggleSample"></button>
+        <a class="btn risk-shortcut" href="#riskManagement">위험관리</a>
       </div>
       <div class="cards" id="tiles"></div>
       <div id="dash"></div>
       <div id="report"></div>
+      <section class="card" id="riskManagement" aria-labelledby="riskTitle" tabindex="-1">
+        <h2 id="riskTitle">위험관리</h2>
+        <div class="risk-panels">
+          <section class="risk-panel" aria-labelledby="assessmentTitle">
+            <h3 id="assessmentTitle">위험성평가 현황</h3>
+            <p class="risk-basis">2026년 11월 23일 보고서 · 3개 사업장</p>
+            <ul class="risk-metrics">
+              <li>JSA 작성률 <strong>100%</strong></li>
+              <li>GRA 위험요인 <strong>270건</strong></li>
+            </ul>
+            <div class="scroll" role="region" aria-labelledby="assessmentTitle" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">사업장</th><th scope="col">대상 작업</th><th scope="col">JSA 작성</th><th scope="col">GRA 위험요인</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">오송공장</th><td>60</td><td>60</td><td>81</td></tr>
+                  <tr><th scope="row">PST제천공장</th><td>49</td><td>49</td><td>129</td></tr>
+                  <tr><th scope="row">전라선BTL</th><td>40</td><td>40</td><td>60</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">합계</th><td>149</td><td>149</td><td>270</td></tr></tfoot>
+              </table>
+            </div>
+          </section>
+          <section class="risk-panel" aria-labelledby="sifTitle">
+            <h3 id="sifTitle">SIF 현황</h3>
+            <p class="risk-basis">2026년 11월 통합 보고서 · 5개 사업장</p>
+            <ul class="risk-metrics">
+              <li>SIF 선정 비율 <strong>17.1%</strong></li>
+              <li>SIF 작업별 이행현황 <strong>23건</strong></li>
+            </ul>
+            <div class="scroll" role="region" aria-labelledby="sifTitle" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">사업장</th><th scope="col">평가 작업</th><th scope="col">SIF 선정</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">오송공장</th><td>60</td><td>10</td></tr>
+                  <tr><th scope="row">PST제천공장</th><td>54</td><td>13</td></tr>
+                  <tr><th scope="row">신안산선</th><td>33</td><td>4</td></tr>
+                  <tr><th scope="row">팬트랙</th><td>25</td><td>3</td></tr>
+                  <tr><th scope="row">전라선BTL</th><td>39</td><td>6</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">합계</th><td>211</td><td>36</td></tr></tfoot>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
       <div class="sites" id="quick"></div>
 
       <div class="boxes">
