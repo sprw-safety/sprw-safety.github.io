@@ -54,7 +54,7 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-size:16px;font-weight:700}
   .btn.primary:hover{background:#094c8f}
 
-  .dashboard-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 20px}
+  .dashboard-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 20px}
   .dashboard-sections a{
     --menu-accent:#2570ba;--menu-soft:#eaf3ff;--menu-bright:#89bdff;
     position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-content:center;
@@ -80,6 +80,7 @@
   .dashboard-sections a[aria-current] .dashboard-arrow{background:var(--menu-bright);color:#142b4b}
   .dashboard-pillar{scroll-margin-top:130px}
   .dashboard-pillar .note{margin-top:0}
+  @media(max-width:760px){.dashboard-sections{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-sections .dashboard-drive{grid-column:1/-1}}
   @media(max-width:540px){
     .dashboard-sections{gap:8px;margin-top:18px}
     .dashboard-sections a{column-gap:6px;min-height:90px;padding:12px 9px 12px 13px}
@@ -339,6 +340,11 @@
         <a href="#riskManagement">
           <strong>위험관리</strong>
           <span class="dashboard-menu-description">위험성평가 · SIF</span>
+          <span class="dashboard-arrow" aria-hidden="true">→</span>
+        </a>
+              <a class="dashboard-drive" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1sMQObPD0FGMKUXqSeACf8Fxc6nwdstRi" target="_blank" rel="noopener noreferrer">
+          <strong>안전보건경영시스템</strong>
+          <span class="dashboard-menu-description">회사 드라이브 폴더</span>
           <span class="dashboard-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
@@ -765,13 +771,13 @@ function selectDashboardSection() {
   const risk = location.hash === '#riskManagement';
   $('safetyMaturity').hidden = risk;
   $('riskManagement').hidden = !risk;
-  for (const link of $('dashboardSections').querySelectorAll('a')) {
+  for (const link of $('dashboardSections').querySelectorAll('a[href^="#"]')) {
     if ((link.hash === '#riskManagement') === risk) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
 $('dashboardSections').addEventListener('click', event => {
-  const link = event.target.closest('a');
+  const link = event.target.closest('a[href^="#"]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
